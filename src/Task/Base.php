@@ -433,19 +433,23 @@ abstract class Base extends \Infrangible\Task\Task\Base
 
         $exportValidation = $this->exportValidationFactory->create();
 
-        $exportValidation->setMode($mode);
-        $exportValidation->setStoreId($storeId);
-        $exportValidation->setProductData($productData);
-        $exportValidation->setCategoryPaths($categoryPaths);
-        $exportValidation->setUrlRewrites($urlRewrites);
-        $exportValidation->setGalleryImages($galleryImages);
-        $exportValidation->setIndexedPrices($indexedPrices);
-        $exportValidation->setStockItem($stockItem);
-        $exportValidation->setReviewSummary($reviewSummary);
-        $exportValidation->setChildren($children);
-        $exportValidation->setBundled($bundled);
-        $exportValidation->setGrouped($grouped);
-        $exportValidation->setResult(true);
+        $exportValidation->addData(
+            [
+                'mode'           => $mode,
+                'store_id'       => $storeId,
+                'product_data'   => $productData,
+                'category_paths' => $categoryPaths,
+                'url_rewrites'   => $urlRewrites,
+                'gallery_images' => $galleryImages,
+                'indexed_prices' => $indexedPrices,
+                'stock_item'     => $stockItem,
+                'review_summary' => $reviewSummary,
+                'children'       => $children,
+                'bundled'        => $bundled,
+                'grouped'        => $grouped,
+                'result'         => true
+            ]
+        );
 
         $this->eventManager->dispatch(
             'infrangible_catalogproductfeed_export_validation',

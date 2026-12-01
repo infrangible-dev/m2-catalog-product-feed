@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.2
+
+### Changed
+
+- The data of the export validation is set with `addData()` instead of magic setters, as the static analysis of
+  `infrangible/phpstan-magento` 1.2.13 and newer requires. The event and its keys stay the same.
+- Packagist keyword "Foundation": `infrangible/m2-foundation` shows no update notices for this module.
+
 ## 2.0.1
 
 ### Changed
