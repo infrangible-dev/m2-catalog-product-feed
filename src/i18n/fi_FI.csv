@@ -7,6 +7,7 @@
 "Cron Expression", "Cron-lauseke"
 "Custom Field", "Mukautettu kenttä"
 "Delta-Index", "Delta-indeksi"
+"Each run exports with the integrations whose schedule was due since the last run.", "Jokainen ajo vie ne integraatiot, joiden aikataulu on erääntynyt edellisen ajon jälkeen."
 "Execution", "Suoritus"
 "Export", "Vienti"
 "Export only the categories below the root category of the store.", "Vie vain kaupan juuriluokan alla olevat luokat."

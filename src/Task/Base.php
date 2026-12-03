@@ -498,15 +498,42 @@ abstract class Base extends \Infrangible\Task\Task\Base
             );
 
             foreach ($children as $childProductData) {
-                $this->exportVariant($mode, $storeId, $integration, 'child', $productData, $childProductData);
+                $this->exportVariant(
+                    $mode,
+                    $storeId,
+                    $integration,
+                    'child',
+                    $productData,
+                    $categoryPaths,
+                    $urlRewrites,
+                    $childProductData
+                );
             }
 
             foreach ($bundled as $bundledProductData) {
-                $this->exportVariant($mode, $storeId, $integration, 'bundled', $productData, $bundledProductData);
+                $this->exportVariant(
+                    $mode,
+                    $storeId,
+                    $integration,
+                    'bundled',
+                    $productData,
+                    $categoryPaths,
+                    $urlRewrites,
+                    $bundledProductData
+                );
             }
 
             foreach ($grouped as $groupedProductData) {
-                $this->exportVariant($mode, $storeId, $integration, 'grouped', $productData, $groupedProductData);
+                $this->exportVariant(
+                    $mode,
+                    $storeId,
+                    $integration,
+                    'grouped',
+                    $productData,
+                    $categoryPaths,
+                    $urlRewrites,
+                    $groupedProductData
+                );
             }
         }
     }
@@ -521,8 +548,12 @@ abstract class Base extends \Infrangible\Task\Task\Base
      * @param IIntegration $integration
      * @param string $type child, bundled or grouped
      * @param array $parentProductData
+     * @param array $parentCategoryPaths
+     * @param array $parentUrlRewrites
      * @param array $variantProductData
      * @phpstan-param array<string, mixed> $parentProductData
+     * @phpstan-param array<int|string, array<string, mixed>> $parentCategoryPaths
+     * @phpstan-param array<int|string, mixed> $parentUrlRewrites
      * @phpstan-param array<string, mixed> $variantProductData
      *
      * @return void
@@ -533,12 +564,18 @@ abstract class Base extends \Infrangible\Task\Task\Base
         IIntegration $integration,
         string $type,
         array $parentProductData,
+        array $parentCategoryPaths,
+        array $parentUrlRewrites,
         array $variantProductData
     ): void {
-        $categoryData = $type === 'child' ? $parentProductData : $variantProductData;
+        if ($type === 'child') {
+            $categoryPaths = $parentCategoryPaths;
+            $urlRewrites = $parentUrlRewrites;
+        } else {
+            $categoryPaths = $this->getRelatedRows($variantProductData, 'category_paths');
+            $urlRewrites = $this->getRelatedData($variantProductData, 'url_rewrites');
+        }
 
-        $categoryPaths = $this->getRelatedRows($categoryData, 'category_paths');
-        $urlRewrites = $this->getRelatedData($categoryData, 'url_rewrites');
         $galleryImages = $this->getRelatedData($variantProductData, 'gallery_images');
         $indexedPrices = $this->getRelatedRecord($variantProductData, 'indexed_prices');
         $stockItem = $this->getRelatedRecord($variantProductData, 'stock_item');

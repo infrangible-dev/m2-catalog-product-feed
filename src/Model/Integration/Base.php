@@ -649,10 +649,17 @@ abstract class Base implements IIntegration
             return $value;
         }
 
-        // phpcs:ignore Magento2.Functions.DiscouragedFunction -- feeds need the text, not the HTML entities
-        $text = html_entity_decode(strip_tags((string)$value), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        // paragraphs, list items and line breaks start a new line, so their texts are not joined
+        $html = preg_replace('#<br\s*/?>|</(?:p|div|li|h[1-6]|tr|dd|dt|blockquote)\s*>#i', "$0\n", (string)$value) ??
+            (string)$value;
 
-        // also removes the non-breaking spaces of &nbsp;, which trim() keeps
+        // phpcs:ignore Magento2.Functions.DiscouragedFunction -- feeds need the text, not the HTML entities
+        $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        // removes the spaces at the line ends and empty lines beyond one, also the non-breaking spaces of &nbsp;
+        $text = preg_replace('/[^\S\n]*\n[^\S\n]*/u', "\n", $text) ?? $text;
+        $text = preg_replace('/\n{3,}/', "\n\n", $text) ?? $text;
+
         return preg_replace('/^[\s\x00]+|[\s\x00]+$/u', '', $text) ?? trim($text);
     }
 

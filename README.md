@@ -14,7 +14,7 @@ exports nothing.
 
 - Exportable products are the visible, enabled products of the store, in stock unless out of stock products are shown.
   Configurable, bundle and grouped products are exported with their children, bundled and grouped products.
-- With the admin store (the default of the commands and the cron job), the tasks export the products of all stores.
+- With the admin store (the default of the commands and the cron jobs), the tasks export the products of all stores.
 - The change log collects saved products whose price, stock status or an attribute of a delta export changed, with
   their parents. The delta export removes the exported entries afterwards; in test mode (`-t`) it keeps them.
 - The full export stores the start of its last successful run in `var/task/catalog_product_feed_full.run`. With
@@ -27,8 +27,14 @@ bin/magento task:catalog_product_feed_delta --store_code=default
 ```
 
 Both commands have the options of [Infrangible Task](https://www.infrangible.dev/modules/task) and `--integration`
-(names separated by comma, all if empty). The cron job `task_product_feed_delta` runs every minute; Stores >
-Configuration > Tasks > Product Feed (Changes) > Execution changes the cron expression.
+(names separated by comma, all if empty).
+
+Cron jobs:
+
+- `task_catalog_product_feed_full` runs every 15 minutes and exports with the integrations whose schedule was due
+  since the last run. Stores > Configuration > Tasks > Product Feed (Full) > Execution changes the cron expression.
+- `task_catalog_product_feed_delta` runs every minute. Stores > Configuration > Tasks > Product Feed (Changes) >
+  Execution changes the cron expression.
 
 ## Integrations
 
@@ -49,7 +55,7 @@ Every feed attribute belongs to an integration and is exported under its code, f
 
 - **Source:** a product attribute, a custom field or a fixed value.
 - **Value format:** a `sprintf()` format, for example `%s EUR`; values that do not fit the format are kept.
-- **Strip tags:** removes HTML tags and entities.
+- **Strip tags:** removes HTML tags and entities; paragraphs, list items and line breaks become lines.
 - **Delta-Index:** the attribute is exported in the delta export, and changes of the product attribute go into the
   change log.
 

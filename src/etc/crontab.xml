@@ -6,9 +6,12 @@
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
-    <group id="index">
-        <job name="task_product_feed_delta" instance="Infrangible\CatalogProductFeed\Task\Delta\Cron" method="run">
+    <group id="default">
+        <job name="task_catalog_product_feed_delta" instance="Infrangible\CatalogProductFeed\Task\Delta\Cron" method="run">
             <schedule>* * * * *</schedule>
+        </job>
+        <job name="task_catalog_product_feed_full" instance="Infrangible\CatalogProductFeed\Task\Full\Cron" method="run">
+            <schedule>*/15 * * * *</schedule>
         </job>
     </group>
 </config>

@@ -175,4 +175,46 @@ class DeltaTest extends TestCase
 
         $task->reindexProducts(Data::MODE_DELTA, 'default', [10]);
     }
+
+    /**
+     * Children get the categories and URLs of their parent, with the data of the parent as parent.
+     *
+     * @return void
+     * @throws Exception
+     */
+    public function testExportsChildrenWithTheCategoriesAndUrlsOfTheirParent(): void
+    {
+        $categoryPaths = [3 => ['name' => 'Bags', 'url' => 'gear/bags.html', 'parent_id' => 2]];
+        $urlRewrites = [0 => 'joust-duffle-bag.html', 3 => 'gear/bags/joust-duffle-bag.html'];
+
+        $integration = $this->createMock(IIntegration::class);
+        $integration->expects($this->once())->method('exportChildData')->with(
+            Data::MODE_DELTA,
+            2,
+            ['sku' => 'MB01-S', 'parent' => ['sku' => 'MB01']],
+            $categoryPaths,
+            $urlRewrites,
+            [],
+            [],
+            []
+        );
+
+        $exportHelper = $this->createStub(Export::class);
+        $exportHelper->method('getExportableProductIds')->willReturnOnConsecutiveCalls([10], []);
+        $exportHelper->method('getProductsData')->willReturn(
+            [
+                10 => [
+                    'sku'            => 'MB01',
+                    'category_paths' => $categoryPaths,
+                    'url_rewrites'   => $urlRewrites,
+                    'children'       => [11 => ['sku' => 'MB01-S']],
+                    'stock_item'     => []
+                ]
+            ]
+        );
+
+        $task = $this->createTask($integration, $this->createStub(FlatHelper::class), $exportHelper);
+
+        $task->reindexProducts(Data::MODE_DELTA, 'default', [10]);
+    }
 }

@@ -7,6 +7,7 @@
 "Cron Expression", "Cron-uttryck"
 "Custom Field", "Anpassat fält"
 "Delta-Index", "Deltaindex"
+"Each run exports with the integrations whose schedule was due since the last run.", "Varje körning exporterar med de integrationer vars schema har infallit sedan den senaste körningen."
 "Execution", "Körning"
 "Export", "Export"
 "Export only the categories below the root category of the store.", "Exportera endast kategorierna under butikens rotkategori."

@@ -7,6 +7,7 @@
 "Cron Expression", "Cron-uttrykk"
 "Custom Field", "Eigendefinert felt"
 "Delta-Index", "Deltaindeks"
+"Each run exports with the integrations whose schedule was due since the last run.", "Kvar køyring eksporterer med integrasjonane der tidsplanen har forfalle sidan førre køyring."
 "Execution", "Køyring"
 "Export", "Eksport"
 "Export only the categories below the root category of the store.", "Eksporter berre kategoriane under rotkategorien til butikken."

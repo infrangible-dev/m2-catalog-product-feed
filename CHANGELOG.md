@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.1.0
+
+### Added
+
+- The cron job `task_catalog_product_feed_full` runs the full export every 15 minutes; each run exports with the
+  integrations whose schedule was due since the last run. Stores > Configuration > Tasks > Product Feed (Full) >
+  Execution changes the cron expression.
+
+### Fixed
+
+- The cron expression of Stores > Configuration > Tasks > Product Feed (Changes) > Execution had no effect: the cron
+  job of the delta export is now named `task_catalog_product_feed_delta` (before: `task_product_feed_delta`) and runs
+  in the cron group `default` (before: `index`), the job the setting changes.
+- Children of configurable products got no categories and URL rewrites of their parent, so custom fields like
+  `product_url` and `category_names` returned no value or the base URL for them.
+
+### Changed
+
+- "Strip tags" keeps the lines of paragraphs, list items and line breaks: the texts of `<li>` and `<p>` elements are no
+  longer joined without a space.
+
 ## 2.0.2
 
 ### Changed

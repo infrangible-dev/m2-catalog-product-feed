@@ -151,7 +151,11 @@ class SimpleTest extends TestCase
 
         $this->assertSame(['name', 'description', 'sku', 'price'], $integration->getRequiredEavAttributeCodes());
 
-        $productData = ['name' => 'Bag', 'description' => ' <p>Big &amp; <b>blue</b>&nbsp;</p> ', 'price' => '34'];
+        $productData = [
+            'name'        => 'Bag',
+            'description' => ' <p>Big &amp; <b>blue</b>&nbsp;</p><ul><li>Light</li> <li>Strong</li></ul><br> ',
+            'price'       => '34'
+        ];
 
         $integration->exportProductData('full', 1, $productData, [], [], [], [], [], [], [], [], []);
         $integration->exportChildData('full', 1, ['name' => 'Bag S'], [], [], [], [], []);
@@ -159,7 +163,7 @@ class SimpleTest extends TestCase
         $this->assertSame(
             [
                 'product' => [
-                    ['title' => 'Bag', 'text' => '[Big & blue]', 'custom' => 'product', 'price' => '34']
+                    ['title' => 'Bag', 'text' => "[Big & blue\nLight\nStrong]", 'custom' => 'product', 'price' => '34']
                 ],
                 'child'   => [
                     ['title' => 'Bag S', 'custom' => 'variant', 'shop' => 'Luma']

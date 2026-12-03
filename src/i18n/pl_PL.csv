@@ -7,6 +7,7 @@
 "Cron Expression", "Wyrażenie cron"
 "Custom Field", "Pole niestandardowe"
 "Delta-Index", "Indeks delta"
+"Each run exports with the integrations whose schedule was due since the last run.", "Każde uruchomienie eksportuje z integracjami, których harmonogram przypadał od ostatniego uruchomienia."
 "Execution", "Wykonanie"
 "Export", "Eksport"
 "Export only the categories below the root category of the store.", "Eksportuj tylko kategorie poniżej kategorii głównej sklepu."

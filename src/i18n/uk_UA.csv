@@ -7,6 +7,7 @@
 "Cron Expression", "Вираз cron"
 "Custom Field", "Користувацьке поле"
 "Delta-Index", "Дельта-індекс"
+"Each run exports with the integrations whose schedule was due since the last run.", "Кожен запуск експортує з інтеграціями, розклад яких настав з часу останнього запуску."
 "Execution", "Виконання"
 "Export", "Експорт"
 "Export only the categories below the root category of the store.", "Експортувати лише категорії під кореневою категорією магазину."

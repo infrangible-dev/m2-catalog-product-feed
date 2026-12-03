@@ -36,6 +36,14 @@
             <label>Product Feed (Full)</label>
             <tab>tasks</tab>
             <resource>Infrangible_CatalogProductFeed::config_task_catalog_product_feed_full</resource>
+            <group id="execution" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Execution</label>
+                <field id="cron_expression" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Cron Expression</label>
+                    <comment>Each run exports with the integrations whose schedule was due since the last run.</comment>
+                    <backend_model>Infrangible\CatalogProductFeed\Task\Full\Cron\Execution</backend_model>
+                </field>
+            </group>
         </section>
     </system>
 </config>
